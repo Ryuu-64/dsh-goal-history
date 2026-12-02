@@ -2,7 +2,7 @@
 
 [English](../README.md) | 简体中文
 
-npm：[`@ryuu-64/dsh-goal-history`](https://www.npmjs.com/package/@ryuu-64/dsh-goal-history) · 维护者：[Ryuu-64](https://github.com/Ryuu-64) · [插件页面](https://ryuu-64.github.io/dsh/dsh-goal-history/)
+npm：[`@ryuu-64/dsh-goal-history`](https://www.npmjs.com/package/@ryuu-64/dsh-goal-history) · 维护者：[Ryuu-64](https://github.com/Ryuu-64) · [插件页面](https://www.ryuu64.top/dsh/dsh-goal-history/)
 
 目标完成以后，DSH 会把输入框上方的目标条隐藏，目标正文、结果和 Token 用量就滚出了视野。这个插件把目标记录留在聊天里，并在右侧栏加一个只读的历史页。
 
