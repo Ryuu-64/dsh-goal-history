@@ -1,7 +1,7 @@
 {
   "name": "@ryuu-64/dsh-goal-history",
-  "version": "0.1.6",
-  "description": "Review completed DeepSeek Harness goals, execution rounds, and recorded token usage for each goal in a read-only sidebar.",
+  "version": "0.1.7",
+  "description": "Review completed goals in DeepSeek Harness with execution rounds and recorded token usage per goal in a read-only sidebar.",
   "type": "module",
   "license": "MIT",
   "author": "Ryuu-64",
