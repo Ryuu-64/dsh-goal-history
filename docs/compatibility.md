@@ -4,7 +4,7 @@
 
 插件由 Host 半和浏览器半组成，不注册工具、命令或远程 RPC。
 
-- **Host 半**：`ctx.sessionProjections.register()` 注册会话级只读单元 `goalHistory`，读取 `goal/change`（版本 1）、已获准的目标来源 `user/message` 和最终的 `assistant/message` 用量。浏览器通过会话投影读取这些数据。该单元设置 `wire.summary: false`，不把目标历史放进会话列表摘要。
+- **Host 半**：`ctx.sessionProjections.register()` 注册会话级只读单元 `goalHistory`，读取 `goal/change`（版本 1）、已获准的目标来源 `user/message` 和最终的 `assistant/message` 用量。浏览器通过会话投影读取这些数据。该单元设置 `wire.summary: false`，支持此选项的宿主会从会话列表摘要中排除目标历史。
 - **浏览器半**：
   - `conversation.chat.turnTail`：完成那一轮末尾的完成卡。
   - `conversation.session.header.utilities`：会话标题栏的目标按钮。
@@ -13,11 +13,12 @@
 
 ## 版本
 
+- `0.1.9` 新增 DSH `0.2.0-rc.2`，兼容其 Cordis `~4.0.4` 依赖，保留下列四个宿主版本。[旧版目标事件](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.0-rc.2/docs/subsystems/goal.md#durable-changes)已提供目标快照、清除记录和自动续行来源。旧版投影注册器不读取 `wire.summary`，会话列表响应可能包含缓存的完整目标历史。侧栏仍按当前会话读取。
 - `0.1.8` 新增 DSH `0.3.0-rc.1` 和 `0.3.0-rc.2`，保留 `0.2.2-rc.3` 和 `0.2.2-rc.5`。本次使用 Windows 上的 npm Web 宿主验证。Desktop `2.0.27-next` 使用 Harness `0.3.0-rc.1`，本次未在桌面应用内实测。
 - `0.1.6` 支持 DSH `0.2.2-rc.3` 和 `0.2.2-rc.5`。官方 `0.2.2-rc.5` 安装器可直接安装；Windows 上的 DSH Web 实测了完成卡、历史目标页、用量及原生语言切换。
 - `0.2.2-rc.3` 的历史验收环境包括 Windows Desktop `2.0.23-next`（Electron 44 / Node 24）。
 
-插件沿用 DSH 的 peer 版本检查，七个 `@deepseek-ai/dsh-*` peer 均按上述版本精确声明。[安装器](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.1/packages/boot/app-boot/src/plugin-compatibility.ts)会逐项检查这些范围。Web profile 默认关闭 `autoInstallPeers`，pnpm 可能提示 profile 缺少 peer。验收时由宿主提供这些包和 Cordis `4.2.0`，无需在 profile 另装副本。
+插件沿用 DSH 的 peer 版本检查，七个 `@deepseek-ai/dsh-*` peer 均按上述版本精确声明。[安装器](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.1/packages/boot/app-boot/src/plugin-compatibility.ts)会逐项检查这些范围。Web profile 默认关闭 `autoInstallPeers`，pnpm 可能提示 profile 缺少 peer。验收时由宿主提供这些包和 Cordis，无需在 profile 另装副本。
 
 ## 更新或启用时机
 
@@ -78,6 +79,10 @@ goal 记录两个值：
 - 「进行中」表示原生自动续行已启用。「待继续」表示需要用户从原生目标条恢复。实时状态暂时读不到时，侧栏显示「状态未确认」。
 
 ## 验证
+
+### DSH Web `0.2.0-rc.2` 和 `0.2.2-rc.5`
+
+两个宿主分别使用 Cordis `4.0.5`、`4.1.0`。在独立的空白配置中安装同一份 `0.1.9` 本地包，不添加版本豁免。复用下文的本地模型响应，分别执行步骤 1–4。两版均由 DSH 工具创建、编辑和完成目标，第一次自动续行后显示一张完成卡。重开会话后，侧栏仍显示 `1/5` 轮、三次变更和 792 Token，明细与会话事件一致。
 
 ### DSH Web `0.3.0-rc.1` 和 `0.3.0-rc.2`
 

@@ -1,6 +1,6 @@
 {
   "name": "@ryuu-64/dsh-goal-history",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "description": "Review completed goals in DeepSeek Harness with execution rounds and recorded token usage per goal in a read-only sidebar.",
   "type": "module",
   "license": "MIT",
@@ -56,14 +56,14 @@
     "check": "node --check lib/index.js && node --check lib/fold.js && node --check lib/client.js && npm test"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.1.0",
-    "@deepseek-ai/dsh-api-remotes": "0.2.2-rc.3 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2",
-    "@deepseek-ai/dsh-api-session-controller": "0.2.2-rc.3 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-locale": "0.2.2-rc.3 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-chat": "0.2.2-rc.3 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-conversation": "0.2.2-rc.3 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-sidebar-right": "0.2.2-rc.3 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2",
-    "@deepseek-ai/dsh-session-projection": "0.2.2-rc.3 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2"
+    "@deepseek-ai/cordis": "^4.0.4",
+    "@deepseek-ai/dsh-api-remotes": "0.2.0-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2",
+    "@deepseek-ai/dsh-api-session-controller": "0.2.0-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-locale": "0.2.0-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-chat": "0.2.0-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-conversation": "0.2.0-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-sidebar-right": "0.2.0-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2",
+    "@deepseek-ai/dsh-session-projection": "0.2.0-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2"
   },
   "dsh": {
     "bundle": {
