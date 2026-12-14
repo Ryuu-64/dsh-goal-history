@@ -46,7 +46,7 @@ dsh plugin --profile desktop add @ryuu-64/dsh-goal-history
 dsh plugin --profile web add @ryuu-64/dsh-goal-history
 ```
 
-支持 DSH `0.2.2-rc.3` 和 `0.2.2-rc.5`。 实测环境见[兼容说明](https://github.com/Ryuu-64/dsh-goal-history/blob/main/docs/compatibility.md)。
+插件 `0.1.8` 支持 DSH `0.2.2-rc.3`、`0.2.2-rc.5` 和 `0.3.0-rc.1`。上面的命令安装 npm 上的版本。要在发布前试用当前源码，请在仓库里运行 `npm pack`，把安装命令中的包名替换为生成的 `.tgz` 文件的绝对路径。
 
 ## 试用
 
@@ -78,7 +78,7 @@ dsh plugin --profile web add @ryuu-64/dsh-goal-history
 
 ## 兼容性
 
-针对 DeepSeek Harness `0.2.2-rc.3`（Desktop `2.0.23-next`）在 Windows 上构建和验证。插件使用公开的会话事件、一个 Host 端会话级只读数据单元和三个公开客户端挂载点。不调用模型，不把对话数据发到 DSH 之外。具体接入点、执行轮次语义和 Token 规则见[兼容说明](compatibility.md)。
+已在 Windows 上用 DSH Web `0.3.0-rc.1` 验证打包后的插件。Desktop `2.0.27-next` 使用同版 Harness，本次未在桌面应用内实测。插件使用公开会话事件、一个 Host 端会话投影和三个客户端界面，不调用模型，不把对话数据发到 DSH 之外。旧版实测环境、接入点、执行轮次和 Token 规则见[兼容说明](compatibility.md)。
 
 更新已安装的插件后请**重启 DSH**，让 Host 重新加载插件并从会话记录重建目标历史。浏览器刷新只会重载客户端。
 
@@ -91,7 +91,7 @@ QQ 群：**1129212995**。
 ## 开发
 
 ```sh
-npm test          # 目标状态、自动续行和助手用量的回归测试
+npm test          # 兼容声明、目标状态、自动续行和助手用量的回归测试
 npm run check     # 语法检查加测试
 ```
 

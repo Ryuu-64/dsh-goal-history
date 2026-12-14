@@ -4,22 +4,24 @@
 
 插件由 Host 半和浏览器半组成，不注册工具、命令或远程 RPC。
 
-- **Host 半**：`ctx.sessionProjections.register()` 注册会话级只读单元 `goalHistory`，读取 `goal/change`（版本 1）、已获准的目标来源 `user/message` 和最终的 `assistant/message` 用量。浏览器通过会话投影读取这些数据。
+- **Host 半**：`ctx.sessionProjections.register()` 注册会话级只读单元 `goalHistory`，读取 `goal/change`（版本 1）、已获准的目标来源 `user/message` 和最终的 `assistant/message` 用量。浏览器通过会话投影读取这些数据。该单元设置 `wire.summary: false`，不把目标历史放进会话列表摘要。
 - **浏览器半**：
   - `conversation.chat.turnTail`：完成那一轮末尾的完成卡。
   - `conversation.session.header.utilities`：会话标题栏的目标按钮。
-  - `sidebar.right.pane.tab`：右侧栏“目标”页；tab 类型由 `ctx.sidebarRightTabs.register()` 声明。
+  - `sidebar.right.pane.tab` 和 `sidebar.right.pane.tab.title` 分别提供右侧栏“目标”页和标签标题，页面类型由 `ctx.sidebarRightTabs.register()` 声明。
 - 客户端从 `goalHistory` 读取历史。当前目标使用 DSH 的 `goals.get` 和 `goal/activation-changed` 读取自动续行状态，按目标 ID 和修订号与历史对齐。编辑、暂停、恢复、清除由 DSH 的目标条和 `/goal` 命令负责。
 
 ## 版本
 
+- `0.1.8` 新增 DSH `0.3.0-rc.1`，保留 `0.2.2-rc.3` 和 `0.2.2-rc.5`。本次使用 Windows 上的 npm Web 宿主验证。Desktop `2.0.27-next` 使用同版 Harness，本次未在桌面应用内实测。
 - `0.1.6` 支持 DSH `0.2.2-rc.3` 和 `0.2.2-rc.5`。官方 `0.2.2-rc.5` 安装器可直接安装；Windows 上的 DSH Web 实测了完成卡、历史目标页、用量及原生语言切换。
 - `0.2.2-rc.3` 的历史验收环境包括 Windows Desktop `2.0.23-next`（Electron 44 / Node 24）。
-- 会话事件使用 `goal/change` v1、`user/message.data.source` 的 `goal` 来源和 `assistant/message.data.usage`。客户端使用上文列出的三个公开插槽。
+
+插件沿用 DSH 的 peer 版本检查，七个 `@deepseek-ai/dsh-*` peer 均按上述版本精确声明。[安装器](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.1/packages/boot/app-boot/src/plugin-compatibility.ts)会逐项检查这些范围。Web profile 默认关闭 `autoInstallPeers`，pnpm 可能提示 profile 缺少 peer。验收时由宿主提供这些包和 Cordis `4.2.0`，无需在 profile 另装副本。
 
 ## 更新或启用时机
 
-Host 在启动时注册只读投影。投影状态版本 3 会重放会话记录，补回旧版本漏记的自动续行轮次。浏览器刷新只会重载客户端。
+Host 在启动时注册只读投影。投影状态版本 4 会使旧缓存失效，重放会话时可补回仅保存在消息流里的用量。版本 3 已修复自动续行轮次漏记。
 
 更新已安装的插件后请**重启 DSH**，让 Host 半重新加载并让会话重新折叠目标历史。这一点不是 Token 用量功能特有的；首次启用插件后打开一个已有会话也可能需要同样的重启或重新打开。
 
@@ -46,7 +48,7 @@ goal 记录两个值：
 { "inputTokens": 245, "outputTokens": 92, "cacheReadTokens": 12928, "cacheWriteTokens": 0, "totalTokens": 13265 }
 ```
 
-`totalTokens` 是四个用量桶之和（未缓存输入 + 输出 + 缓存读取 + 缓存写入）；字段缺失时插件按四个桶相加。
+每条最终消息优先采用 `data.usage`。如果缺失，插件按 [DSH 的轮次用量规则](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.1/packages/llm/token-meter/src/turn-usage.ts)，从 `data.stream` 末尾向前找最后一条 `type: "chunk"` 且 `chunk.type: "usage"` 的记录，读取 `chunk.usage`。同一条消息只统计一次。优先使用上报的 `totalTokens`，缺失时按未缓存输入、输出、缓存读取和缓存写入相加。推理 Token 已包含在输出中。
 
 ### 归属规则
 
@@ -54,7 +56,7 @@ goal 记录两个值：
 - 这个区间内落下的 `assistant/message` 用量，累加到该 goal。
 - 创建前的消息、完成/清除后的消息不计入；因此完成事件之后的收尾回复不在数字里。
 - goal 跨多个 Goal Round 持续存在时，区间内的所有助手消息用量都会累计；暂停/受阻期间也包含在区间内。
-- 没有 `usage` 的消息不计入；重试产生的 `assistant/attempt` 不作为独立样本，只取最终 `assistant/message`。
+- 两处都没有用量记录的消息不计入。重试产生的 `assistant/attempt` 不作为独立样本，只取最终 `assistant/message`。
 - 多个 goal 分别统计；目标页顶部是这些 goal 统计值的合计，不是整个会话的总用量。
 
 ### 为什么不是“账单”
@@ -76,6 +78,20 @@ goal 记录两个值：
 - 「进行中」表示原生自动续行已启用。「待继续」表示需要用户从原生目标条恢复。实时状态暂时读不到时，侧栏显示「状态未确认」。
 
 ## 验证
+
+### DSH Web `0.3.0-rc.1`
+
+在 Windows、Node `24.22.3` 和独立 `DSH_HOME` 中，使用 `npm pack` 的产物运行 `dsh plugin --profile web add <本地 tgz 绝对路径>`。检查 `dsh plugin --profile web version-exemptions` 返回 `{}`，且 profile 没有 `compatibility.json`。
+
+本地 Messages 服务只提供可重复的模型响应和用量。DSH 执行原生目标工具、自动续行并保存会话。用浏览器核对以下结果。
+
+1. 创建目标，把原文从 `DGH original` 改为 `DGH revised`，上限从 3 改为 5。第一次自动续行完成目标。只有第二轮显示完成卡，标题栏计数为 1。
+2. 从完成卡进入侧栏，核对目标定位、轮次 `1/5`、创建、编辑和完成时间线。展开编辑后可见原文和上限的前后值。
+3. 卡片、目标行和页面合计均为 792 Token。会话记录中目标期间的三条消息分别为 132、264、396，四项明细分别为 600、60、120、12。创建前的 880 和完成后的 990 均未计入。
+4. 切换到空会话后目标按钮消失。重开有目标的会话，从标题栏进入侧栏，轮次、时间线和用量一致。
+5. 在另一份隔离配置中回放测试会话副本，去掉五条最终消息的 `data.usage`，只保留消息流，不复制投影缓存。重新启动宿主并打开会话后，卡片和侧栏仍显示 792 Token，四项明细与原记录一致。
+
+### 回归测试和早期环境
 
 - `npm run check` 覆盖语法检查和投影回归测试，包括准入自动续行、直接清除后保留轮次、恢复后保留历史受阻原因、用量归属和 JSON 往返。
 - 隔离的 DSH `0.2.2-rc.3` Web 会话验证了重开、原生恢复和暂停时的状态同步，以及浅色、深色和 900 px 窗口下的轮次和时间显示。

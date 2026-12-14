@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { applyGoalHistory, createGoalHistoryState, viewGoalHistory } from '../lib/fold.js'
+import { apply } from '../lib/index.js'
 
 /**
  * Build one durable goal/change event.
@@ -196,6 +197,44 @@ test('usage without a reported total falls back to the four buckets', () => {
   state = applyGoalHistory(state, change(10, snapshot('create')))
   state = applyGoalHistory(state, message(11, { inputTokens: 10, outputTokens: 5, cacheReadTokens: 2, cacheWriteTokens: 1 }))
   assert.equal(state.goals[0].usage.totalTokens, 18)
+})
+
+test('replay uses the final usage chunk only when the settled message has no direct usage', async () => {
+  let unit
+  await apply({ sessionProjections: { register(definition) { unit = definition } } })
+  assert.equal(unit.key, 'goalHistory')
+  assert.equal(unit.wire.summary, false)
+  assert.ok(unit.stateVersion > 3, 'replay checkpoints that skipped stream-only usage')
+
+  const stream = [
+    { type: 'chunk', time: 1, chunk: { type: 'usage', usage: { inputTokens: 40, outputTokens: 0 } } },
+    { type: 'text-chunks', time0: 2, index: 0, dt: [0], texts: ['ok'] },
+    { type: 'chunk', time: 3, chunk: { type: 'usage', usage: {
+      inputTokens: 40, outputTokens: 7, cacheReadTokens: 10, cacheWriteTokens: 2,
+    } } },
+    { type: 'chunk', time: 4, chunk: { type: 'finish', reason: { kind: 'stop' } } },
+  ]
+  const settled = message(12)
+  settled.data.stream = stream
+  const checkpoint = [
+    change(10, snapshot('create')),
+    { type: 'assistant/attempt', seq: 11, data: { stream } },
+    settled,
+  ].reduce(unit.apply, unit.init())
+  const restored = unit.stateSchema.parse(JSON.parse(JSON.stringify(checkpoint)))
+  const direct = message(13, { inputTokens: 1, outputTokens: 3 })
+  direct.data.stream = stream
+  const state = [
+    direct,
+    message(14),
+    change(15, snapshot('complete', { phase: 'complete' })),
+    { ...settled, seq: 16 },
+  ].reduce(unit.apply, restored)
+  const view = unit.wire.viewSchema.parse(unit.wire.view(state))
+  assert.deepEqual(view.goals[0].usage, {
+    inputTokens: 41, outputTokens: 10, cacheReadTokens: 10, cacheWriteTokens: 2,
+    totalTokens: 63, samples: 2,
+  })
 })
 
 test('an active goal keeps accumulating usage across turns', () => {
