@@ -11,7 +11,7 @@ test('the Host projection and each Web injection declare the supported DSH relea
   assert.deepEqual(peers.map(([name]) => name).sort(), services.sort())
   for (const [name, range] of peers) {
     const versions = range.split('||').map(version => version.trim())
-    for (const version of ['0.2.2-rc.3', '0.2.2-rc.5', '0.3.0-rc.1']) {
+    for (const version of ['0.2.2-rc.3', '0.2.2-rc.5', '0.3.0-rc.1', '0.3.0-rc.2']) {
       assert.ok(versions.includes(version), `${name} is missing ${version}`)
     }
   }

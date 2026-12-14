@@ -46,7 +46,7 @@ dsh plugin --profile desktop add @ryuu-64/dsh-goal-history
 dsh plugin --profile web add @ryuu-64/dsh-goal-history
 ```
 
-Plugin `0.1.8` supports DSH `0.2.2-rc.3`, `0.2.2-rc.5`, and `0.3.0-rc.1`. The commands above install the npm version. To test this checkout before publication, run `npm pack` and replace the package name with the absolute path to the resulting `.tgz` file.
+Plugin `0.1.8` supports DSH `0.2.2-rc.3`, `0.2.2-rc.5`, `0.3.0-rc.1`, and `0.3.0-rc.2`. The commands above install the npm version. To test this checkout before publication, run `npm pack` and replace the package name with the absolute path to the resulting `.tgz` file.
 
 ## Try it
 
@@ -78,7 +78,7 @@ Plugin `0.1.8` supports DSH `0.2.2-rc.3`, `0.2.2-rc.5`, and `0.3.0-rc.1`. The co
 
 ## Compatibility
 
-The packed plugin was verified on Windows with DSH Web `0.3.0-rc.1`, the Harness version in Desktop `2.0.27-next`. Desktop itself was not tested for this version. The plugin uses public session events, one Host session projection, and three client surfaces. It makes no model calls and sends no conversation data outside DSH. See [compatibility notes](https://github.com/Ryuu-64/dsh-goal-history/blob/main/docs/compatibility.md) for earlier hosts, attachment points, execution rounds, and token accounting.
+The same packed plugin was verified on Windows with DSH Web `0.3.0-rc.1` and `0.3.0-rc.2` in separate profiles without version exemptions. Desktop `2.0.27-next` uses Harness `0.3.0-rc.1`. Desktop itself was not tested for this version. The plugin uses public session events, one Host session projection, and three client surfaces. It makes no model calls and sends no conversation data outside DSH. See [compatibility notes](https://github.com/Ryuu-64/dsh-goal-history/blob/main/docs/compatibility.md) for earlier hosts, attachment points, execution rounds, and token accounting.
 
 When updating an installed copy, restart DSH so the Host half reloads and a conversation refolds its goal history. A browser refresh reloads only the client half; a long-running Host can otherwise keep the goal state produced before the update.
 

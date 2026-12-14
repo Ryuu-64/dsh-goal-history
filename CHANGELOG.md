@@ -2,7 +2,7 @@
 
 ## 0.1.8
 
-- Support DSH Web `0.3.0-rc.1` and retain `0.2.2-rc.3` and `0.2.2-rc.5`.
+- Support DSH Web `0.3.0-rc.1` and `0.3.0-rc.2` while retaining `0.2.2-rc.3` and `0.2.2-rc.5`.
 - Use the last recorded usage chunk when a final assistant message lacks a top-level usage sample. Restart DSH to rebuild saved goal totals.
 
 ## 0.1.6

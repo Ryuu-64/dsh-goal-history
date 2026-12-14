@@ -46,7 +46,7 @@ dsh plugin --profile desktop add @ryuu-64/dsh-goal-history
 dsh plugin --profile web add @ryuu-64/dsh-goal-history
 ```
 
-插件 `0.1.8` 支持 DSH `0.2.2-rc.3`、`0.2.2-rc.5` 和 `0.3.0-rc.1`。上面的命令安装 npm 上的版本。要在发布前试用当前源码，请在仓库里运行 `npm pack`，把安装命令中的包名替换为生成的 `.tgz` 文件的绝对路径。
+插件 `0.1.8` 支持 DSH `0.2.2-rc.3`、`0.2.2-rc.5`、`0.3.0-rc.1` 和 `0.3.0-rc.2`。上面的命令安装 npm 上的版本。要在发布前试用当前源码，请在仓库里运行 `npm pack`，把安装命令中的包名替换为生成的 `.tgz` 文件的绝对路径。
 
 ## 试用
 
@@ -78,7 +78,7 @@ dsh plugin --profile web add @ryuu-64/dsh-goal-history
 
 ## 兼容性
 
-已在 Windows 上用 DSH Web `0.3.0-rc.1` 验证打包后的插件。Desktop `2.0.27-next` 使用同版 Harness，本次未在桌面应用内实测。插件使用公开会话事件、一个 Host 端会话投影和三个客户端界面，不调用模型，不把对话数据发到 DSH 之外。旧版实测环境、接入点、执行轮次和 Token 规则见[兼容说明](compatibility.md)。
+已在 Windows 上用 DSH Web `0.3.0-rc.1` 和 `0.3.0-rc.2` 分别验证同一安装包，两个独立配置均无需版本豁免。Desktop `2.0.27-next` 使用 Harness `0.3.0-rc.1`，本次未在桌面应用内实测。插件使用公开会话事件、一个 Host 端会话投影和三个客户端界面，不调用模型，不把对话数据发到 DSH 之外。旧版实测环境、接入点、执行轮次和 Token 规则见[兼容说明](compatibility.md)。
 
 更新已安装的插件后请**重启 DSH**，让 Host 重新加载插件并从会话记录重建目标历史。浏览器刷新只会重载客户端。
 

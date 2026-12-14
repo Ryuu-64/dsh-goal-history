@@ -13,7 +13,7 @@
 
 ## 版本
 
-- `0.1.8` 新增 DSH `0.3.0-rc.1`，保留 `0.2.2-rc.3` 和 `0.2.2-rc.5`。本次使用 Windows 上的 npm Web 宿主验证。Desktop `2.0.27-next` 使用同版 Harness，本次未在桌面应用内实测。
+- `0.1.8` 新增 DSH `0.3.0-rc.1` 和 `0.3.0-rc.2`，保留 `0.2.2-rc.3` 和 `0.2.2-rc.5`。本次使用 Windows 上的 npm Web 宿主验证。Desktop `2.0.27-next` 使用 Harness `0.3.0-rc.1`，本次未在桌面应用内实测。
 - `0.1.6` 支持 DSH `0.2.2-rc.3` 和 `0.2.2-rc.5`。官方 `0.2.2-rc.5` 安装器可直接安装；Windows 上的 DSH Web 实测了完成卡、历史目标页、用量及原生语言切换。
 - `0.2.2-rc.3` 的历史验收环境包括 Windows Desktop `2.0.23-next`（Electron 44 / Node 24）。
 
@@ -79,9 +79,9 @@ goal 记录两个值：
 
 ## 验证
 
-### DSH Web `0.3.0-rc.1`
+### DSH Web `0.3.0-rc.1` 和 `0.3.0-rc.2`
 
-在 Windows、Node `24.22.3` 和独立 `DSH_HOME` 中，使用 `npm pack` 的产物运行 `dsh plugin --profile web add <本地 tgz 绝对路径>`。检查 `dsh plugin --profile web version-exemptions` 返回 `{}`，且 profile 没有 `compatibility.json`。
+在 Windows 和 Node `24.22.3` 上，为两个版本各建一个全新的 `DSH_HOME`，对同一份 `npm pack` 产物运行 `dsh plugin --profile web add <本地 tgz 绝对路径>`。检查 `dsh plugin --profile web version-exemptions` 返回 `{}`，且 profile 没有 `compatibility.json`。
 
 本地 Messages 服务只提供可重复的模型响应和用量。DSH 执行原生目标工具、自动续行并保存会话。用浏览器核对以下结果。
 
