@@ -2,9 +2,24 @@
 
 English | [简体中文](https://github.com/Ryuu-64/dsh-goal-history/blob/main/docs/README.zh-CN.md)
 
-npm: [@ryuu-64/dsh-goal-history](https://www.npmjs.com/package/@ryuu-64/dsh-goal-history) · Maintained by [Ryuu-64](https://github.com/Ryuu-64). · [Plugin page](https://www.ryuu64.top/dsh/en/dsh-goal-history/)
+npm: [@ryuu-64/dsh-goal-history](https://www.npmjs.com/package/@ryuu-64/dsh-goal-history) · Maintained by [Ryuu-64](https://github.com/Ryuu-64) · [Screenshots and overview](https://www.ryuu64.top/dsh/en/dsh-goal-history/)
 
 Keep a conversation's goals reviewable after they finish. DSH hides the goal bar when a goal completes, so the objective, its result, and its token usage scroll out of sight. This plugin leaves a record in the chat and adds a read-only history page beside it.
+
+## Install
+
+Open [installation options](https://www.ryuu64.top/dsh/en/dsh-goal-history/#install) and copy the versioned package name under **Install manually**. In DSH, open **Plugins → Add plugin**, paste the name and enable it. The same page offers an install prompt and terminal commands for Desktop and Web.
+
+DSH checks the selected release’s requirements. To choose another release, use `@ryuu-64/dsh-goal-history@VERSION` with its exact version. [Latest npm manifest](https://registry.npmjs.org/@ryuu-64%2Fdsh-goal-history/latest)
+
+To try a checkout, check [`peerDependencies` on main](https://github.com/Ryuu-64/dsh-goal-history/blob/main/package.json), run `npm pack` in the repository, and replace the versioned package name in the terminal command with the absolute path to the resulting `.tgz` file.
+
+## Try it
+
+1. In a DSH conversation, set a goal and let the assistant work on it until it completes, or ask it to create and complete a test goal.
+2. Open the goal button in the session header. The Goals page lists the goal with its objective, rounds started versus the round cap, timestamps, and token usage.
+3. Scroll to the completing turn. Select **View goal** on the card to jump to that goal in the history.
+4. Refresh or reopen the conversation; both surfaces rebuild from the saved session.
 
 ## What it adds
 
@@ -32,29 +47,6 @@ This is a review number, not a billing statement:
 - Separately recorded failed attempts and replies without recorded usage are excluded.
 - Several goals in one conversation are reported separately; the page total is their sum.
 
-## Install
-
-**Desktop**
-
-```sh
-dsh plugin --profile desktop add @ryuu-64/dsh-goal-history
-```
-
-**Web**
-
-```sh
-dsh plugin --profile web add @ryuu-64/dsh-goal-history
-```
-
-Plugin `0.1.10` supports DSH `0.2.0-rc.2`, `0.2.1-rc.2`, `0.2.2-rc.1`, `0.2.2-rc.3`, `0.2.2-rc.5`, `0.3.0-rc.1`, and `0.3.0-rc.2`. The commands above install the npm version. To test this checkout before publication, run `npm pack` and replace the package name with the absolute path to the resulting `.tgz` file.
-
-## Try it
-
-1. In a DSH conversation, set a goal and let the assistant work on it until it completes, or ask it to create and complete a test goal.
-2. Open the goal button in the session header. The Goals page lists the goal with its objective, rounds started versus the round cap, timestamps, and token usage.
-3. Scroll to the completing turn. Select **View goal** on the card to jump to that goal in the history.
-4. Refresh or reopen the conversation; both surfaces rebuild from the saved session.
-
 ## What stays visible
 
 | Record | Chat card | Goals page |
@@ -76,9 +68,9 @@ Plugin `0.1.10` supports DSH `0.2.0-rc.2`, `0.2.1-rc.2`, `0.2.2-rc.1`, `0.2.2-rc
 - **The page is read-only.** Editing, pausing, resuming, and clearing remain on DSH's goal bar and `/goal` command.
 - **Old records are shown as recorded.** Text is rendered as plain text, not Markdown, and missing fields are not invented.
 
-## Compatibility
+## Updates and privacy
 
-The same `0.1.10` package was verified on Windows with DSH Web `0.2.1-rc.2` and `0.2.2-rc.1` in separate profiles without version exemptions. Completion cards, timeline edits and token totals were checked again after restarting each host. Desktop itself was not tested for this version. The plugin uses public session events, one Host session projection, and three client surfaces. DSH `0.2.0-rc.2` and `0.2.1-rc.2` can include cached goal history in session list responses. The plugin makes no model calls and sends no conversation data outside DSH. See [compatibility notes](https://github.com/Ryuu-64/dsh-goal-history/blob/main/docs/compatibility.md) for other hosts, attachment points, execution rounds, and token accounting.
+The plugin reads session events in DSH. It makes no model calls and sends no conversation data outside DSH.
 
 When updating an installed copy, restart DSH so the Host half reloads and a conversation refolds its goal history. A browser refresh reloads only the client half; a long-running Host can otherwise keep the goal state produced before the update.
 

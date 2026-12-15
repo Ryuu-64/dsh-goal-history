@@ -59,7 +59,7 @@ test('the Host projection and each Web injection declare the supported DSH relea
   }
 })
 
-// Event positions from the Web runs in docs/compatibility.md. Keep only the
+// Event positions from the Web runs in docs/development.md. Keep only the
 // fields the projection reads, with a local goal id and relative timestamps.
 for (const [version, positions] of [
   ['0.2.0-rc.2', [18, 20, 25, 27, 32, 39, 42, 44, 52]],

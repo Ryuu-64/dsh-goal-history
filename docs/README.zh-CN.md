@@ -2,9 +2,24 @@
 
 [English](../README.md) | 简体中文
 
-npm：[`@ryuu-64/dsh-goal-history`](https://www.npmjs.com/package/@ryuu-64/dsh-goal-history) · 维护者：[Ryuu-64](https://github.com/Ryuu-64) · [插件页面](https://www.ryuu64.top/dsh/dsh-goal-history/)
+npm：[`@ryuu-64/dsh-goal-history`](https://www.npmjs.com/package/@ryuu-64/dsh-goal-history) · 维护者：[Ryuu-64](https://github.com/Ryuu-64) · [效果预览](https://www.ryuu64.top/dsh/dsh-goal-history/)
 
 目标完成以后，DSH 会把输入框上方的目标条隐藏，目标正文、结果和 Token 用量就滚出了视野。这个插件把目标记录留在聊天里，并在右侧栏加一个只读的历史页。
+
+## 安装
+
+在[安装区](https://www.ryuu64.top/dsh/dsh-goal-history/#install)展开「手动安装」，复制带版本号的包名。打开 DSH 的「插件 → 添加插件」，粘贴并启用。也可以在同一页复制安装提示词或桌面版、Web 版命令。
+
+DSH 会检查所选版本的兼容声明。手动指定其他版本时，使用 `@ryuu-64/dsh-goal-history@版本号`。[查看 npm 最新发布包声明](https://registry.npmjs.org/@ryuu-64%2Fdsh-goal-history/latest)
+
+试用源码时，请先查看[main 分支的 `peerDependencies`](https://github.com/Ryuu-64/dsh-goal-history/blob/main/package.json)，在仓库运行 `npm pack`，再用生成的 `.tgz` 文件绝对路径替换安装命令中带版本号的包名。
+
+## 试用
+
+1. 在 DSH 对话里设置一个目标，让助手一直做到完成；或者让助手创建并完成一个测试目标。
+2. 点会话标题栏的目标按钮。“目标”页会列出这个目标的原文、执行轮次、时间和 Token 用量。
+3. 滚到完成那一轮，点完成卡上的「查看目标」跳到历史页的对应记录。
+4. 刷新或重新打开对话，两个界面都会从保存的会话里重建。
 
 ## 它增加了什么
 
@@ -32,29 +47,6 @@ goal 记录两个值：**已开始的 Round 数**（`roundsStarted`）和 **Roun
 - 单独记录的失败尝试和没有用量记录的回复不计入。
 - 一个对话里的多个目标分别统计，页面顶部是它们的合计。
 
-## 安装
-
-**桌面版**
-
-```sh
-dsh plugin --profile desktop add @ryuu-64/dsh-goal-history
-```
-
-**Web 版**
-
-```sh
-dsh plugin --profile web add @ryuu-64/dsh-goal-history
-```
-
-插件 `0.1.10` 支持 DSH `0.2.0-rc.2`、`0.2.1-rc.2`、`0.2.2-rc.1`、`0.2.2-rc.3`、`0.2.2-rc.5`、`0.3.0-rc.1` 和 `0.3.0-rc.2`。上面的命令安装 npm 上的版本。要在发布前试用当前源码，请在仓库里运行 `npm pack`，把安装命令中的包名替换为生成的 `.tgz` 文件的绝对路径。
-
-## 试用
-
-1. 在 DSH 对话里设置一个目标，让助手一直做到完成；或者让助手创建并完成一个测试目标。
-2. 点会话标题栏的目标按钮。“目标”页会列出这个目标的原文、执行轮次、时间和 Token 用量。
-3. 滚到完成那一轮，点完成卡上的「查看目标」跳到历史页的对应记录。
-4. 刷新或重新打开对话，两个界面都会从保存的会话里重建。
-
 ## 哪些内容会保留
 
 | 记录 | 聊天卡 | 目标页 |
@@ -76,9 +68,9 @@ dsh plugin --profile web add @ryuu-64/dsh-goal-history
 - **页面只读。** 编辑、暂停、恢复、清除仍然在 DSH 目标条和 `/goal` 命令上。
 - **旧记录按原样展示。** 文本按纯文本渲染，不执行 Markdown；缺失的字段不会被补造。
 
-## 兼容性
+## 更新与隐私
 
-已在 Windows 上用 DSH Web `0.2.1-rc.2` 和 `0.2.2-rc.1` 分别验证同一份 `0.1.10` 安装包，两个独立配置均无需版本豁免。分别重启宿主后，再次核对了完成卡、编辑时间线和用量。本次未在桌面应用内实测。插件使用公开会话事件、一个 Host 端会话投影和三个客户端界面，不调用模型，不把对话数据发到 DSH 之外。`0.2.0-rc.2` 和 `0.2.1-rc.2` 的会话列表响应可能包含缓存的目标历史。各版实测环境、接入点、执行轮次和 Token 规则见[兼容说明](compatibility.md)。
+插件只读取 DSH 中的会话事件，不调用模型，也不会将对话发送到 DSH 之外。
 
 更新已安装的插件后请**重启 DSH**，让 Host 重新加载插件并从会话记录重建目标历史。浏览器刷新只会重载客户端。
 
