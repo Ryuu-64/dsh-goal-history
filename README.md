@@ -46,7 +46,7 @@ dsh plugin --profile desktop add @ryuu-64/dsh-goal-history
 dsh plugin --profile web add @ryuu-64/dsh-goal-history
 ```
 
-Plugin `0.1.9` supports DSH `0.2.0-rc.2`, `0.2.2-rc.3`, `0.2.2-rc.5`, `0.3.0-rc.1`, and `0.3.0-rc.2`. The commands above install the npm version. To test this checkout before publication, run `npm pack` and replace the package name with the absolute path to the resulting `.tgz` file.
+Plugin `0.1.10` supports DSH `0.2.0-rc.2`, `0.2.1-rc.2`, `0.2.2-rc.1`, `0.2.2-rc.3`, `0.2.2-rc.5`, `0.3.0-rc.1`, and `0.3.0-rc.2`. The commands above install the npm version. To test this checkout before publication, run `npm pack` and replace the package name with the absolute path to the resulting `.tgz` file.
 
 ## Try it
 
@@ -78,7 +78,7 @@ Plugin `0.1.9` supports DSH `0.2.0-rc.2`, `0.2.2-rc.3`, `0.2.2-rc.5`, `0.3.0-rc.
 
 ## Compatibility
 
-The same `0.1.9` package was verified on Windows with DSH Web `0.2.0-rc.2` and `0.2.2-rc.5` in separate profiles without version exemptions. Desktop itself was not tested for this version. The plugin uses public session events, one Host session projection, and three client surfaces. DSH `0.2.0-rc.2` can include cached goal history in session list responses. The plugin makes no model calls and sends no conversation data outside DSH. See [compatibility notes](https://github.com/Ryuu-64/dsh-goal-history/blob/main/docs/compatibility.md) for other hosts, attachment points, execution rounds, and token accounting.
+The same `0.1.10` package was verified on Windows with DSH Web `0.2.1-rc.2` and `0.2.2-rc.1` in separate profiles without version exemptions. Completion cards, timeline edits and token totals were checked again after restarting each host. Desktop itself was not tested for this version. The plugin uses public session events, one Host session projection, and three client surfaces. DSH `0.2.0-rc.2` and `0.2.1-rc.2` can include cached goal history in session list responses. The plugin makes no model calls and sends no conversation data outside DSH. See [compatibility notes](https://github.com/Ryuu-64/dsh-goal-history/blob/main/docs/compatibility.md) for other hosts, attachment points, execution rounds, and token accounting.
 
 When updating an installed copy, restart DSH so the Host half reloads and a conversation refolds its goal history. A browser refresh reloads only the client half; a long-running Host can otherwise keep the goal state produced before the update.
 

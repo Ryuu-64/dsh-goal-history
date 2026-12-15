@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.10
+
+- Support DSH Web `0.2.1-rc.2` and `0.2.2-rc.1` while retaining all five previously supported versions.
+
 ## 0.1.9
 
 - Support DSH `0.2.0-rc.2` with Cordis 4.0 while retaining support for all four previously supported DSH releases.
