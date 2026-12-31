@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.11
+
+- Support Harness `0.3.0-rc.3`, `0.3.0-rc.4`, `0.3.0-rc.5`, `0.4.0-rc.1` and `0.4.0-rc.2` while retaining all earlier supported versions.
+
 ## 0.1.10
 
 - Support DSH Web `0.2.1-rc.2` and `0.2.2-rc.1` while retaining all five previously supported versions.
